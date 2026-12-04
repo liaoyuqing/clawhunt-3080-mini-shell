@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>会员空间平台 · 小程序外壳原型 · 375×812</title>
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+<div class="stage">
+  <div class="stage-bar">
+    <button id="btn-prev" type="button">上一帧</button>
+    <button id="btn-next" type="button">下一帧</button>
+    <select id="frame-select" aria-label="选择画板"></select>
+    <span class="frame-tag" id="frame-tag"></span>
+    <span class="grow"></span>
+    <a href="index.html" style="color:#1f2329;font-size:12px">页面索引与跳转关系图</a>
+  </div>
+
+  <div class="device">
+    <div class="screen" id="screen"></div>
+  </div>
+
+  <div class="stage-tip">
+    <b>点击顺序（AC1 主链路）：</b>启动页点任意处（或等 1.5 秒）→ 登录页勾选隐私协议 → 点「手机号快捷登录」→ 首页「去认证」→ 选企业 → 下一步 → 填姓名与职务 → 提交 → 审核中。<br>
+    <b>TabBar：</b>底部五项可切换；未认证时「资源」「动态」显示「认证后可见」遮罩，遮罩内「去认证」回到认证步骤 1。<br>
+    <b>浮层与三态：</b>「我的」页底部演示入口可触发弱网 Toast 与登录过期弹窗；「资源」页右上角「刷新」演示骨架屏 → 列表；下拉画板可直达空态 / 骨架屏 / 网络异常 / 认证四态。<br>
+    <b>说明：</b>全部为虚构演示数据，不发起真实微信授权，不连接后端接口。
+  </div>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

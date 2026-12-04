@@ -1,0 +1,76 @@
+SHOT docs/screenshots/flow-01-splash.png
+AC=AC1 | 状态项=步骤1 启动页 | 期望=frame=splash，画板 375x812 | 实测=frame=splash | 证据=docs/screenshots/flow-01-splash.png | 结果=PASS
+AC=AC1 | 状态项=步骤2 点击启动页进入登录 | 期望=frame=login | 实测=frame=login | 证据=docs/screenshots/flow-01-splash.png | 结果=PASS
+SHOT docs/screenshots/flow-02-login-unchecked.png
+AC=AC1 | 状态项=未勾选隐私协议时按钮置灰 | 期望=disabled=true 且背景 rgb(204, 204, 204) | 实测=disabled=true，背景=rgb(204, 204, 204) | 证据=docs/screenshots/flow-02-login-unchecked.png | 结果=PASS
+AC=AC1 | 状态项=置灰按钮点击无效 | 期望=仍停留 login | 实测=frame=login | 证据=docs/screenshots/flow-02-login-unchecked.png | 结果=PASS
+AC=AC1 | 状态项=勾选协议后按钮可用 | 期望=disabled=false 且背景 rgb(7, 193, 96) | 实测=disabled=false，背景=rgb(7, 193, 96) | 证据=docs/screenshots/flow-02-login-unchecked.png | 结果=PASS
+SHOT docs/screenshots/flow-03-login-checked.png
+AC=AC1 | 状态项=步骤3 手机号快捷登录进入首页 | 期望=frame=tab-home，authState=none | 实测=frame=tab-home，authState=none | 证据=docs/screenshots/flow-03-login-checked.png | 结果=PASS
+SHOT docs/screenshots/flow-04-home.png
+AC=AC1 | 状态项=步骤4 首页去认证进入步骤 1 | 期望=frame=auth-1，下一步 disabled | 实测=frame=auth-1，下一步disabled=true | 证据=docs/screenshots/flow-04-home.png | 结果=PASS
+SHOT docs/screenshots/flow-05-auth-step1.png
+SHOT docs/screenshots/flow-06-auth-step2.png
+AC=AC1 | 状态项=步骤5 选择企业后进入步骤 2 | 期望=选企业后下一步可用；frame=auth-2，未填完提交 disabled | 实测=下一步可用=true，frame=auth-2，提交disabled=true | 证据=docs/screenshots/flow-06-auth-step2.png | 结果=PASS
+AC=AC1 | 状态项=步骤6 提交认证进入等待确认 | 期望=frame=auth-3，authState=reviewing | 实测=frame=auth-3，authState=reviewing，提交可用=true | 证据=docs/screenshots/flow-06-auth-step2.png | 结果=PASS
+SHOT docs/screenshots/flow-07-auth-step3.png
+AC=AC1 | 状态项=步骤7 审核中返回首页 | 期望=步骤 3 无上一步；frame=tab-home，提示含「审核中」 | 实测=无上一步=true，frame=tab-home，提示=认证审核中，资源与动态暂不可见。 | 证据=docs/screenshots/flow-07-auth-step3.png | 结果=PASS
+SHOT docs/screenshots/flow-08-home-reviewing.png
+SHOT docs/screenshots/flow-09-me-reviewing.png
+AC=AC1 | 状态项=步骤8 我的页显示审核中 | 期望=frame=tab-me，卡片标题=认证审核中 | 实测=frame=tab-me，标题=认证审核中 | 证据=docs/screenshots/flow-09-me-reviewing.png | 结果=PASS
+LOG docs/checks/ac1-flow.log lines=12
+SHOT docs/screenshots/state-none.png
+AC=AC2 | 状态项=state-none 画板 | 期望=authState=none，徽标=未认证，标题=你还未完成会员认证，按钮=立即认证 | 实测=authState=none，徽标=未认证，标题=你还未完成会员认证，按钮=立即认证 | 证据=docs/screenshots/state-none.png | 结果=PASS
+SHOT docs/screenshots/state-reviewing.png
+AC=AC2 | 状态项=state-reviewing 画板 | 期望=authState=reviewing，徽标=审核中，标题=认证审核中，按钮=刷新状态 | 实测=authState=reviewing，徽标=审核中，标题=认证审核中，按钮=刷新状态 | 证据=docs/screenshots/state-reviewing.png | 结果=PASS
+SHOT docs/screenshots/state-verified.png
+AC=AC2 | 状态项=state-verified 画板 | 期望=authState=verified，徽标=已认证会员，标题=已通过会员认证，按钮=查看权益 | 实测=authState=verified，徽标=已认证会员，标题=已通过会员认证，按钮=查看权益 | 证据=docs/screenshots/state-verified.png | 结果=PASS
+SHOT docs/screenshots/state-rejected.png
+AC=AC2 | 状态项=state-rejected 画板 | 期望=authState=rejected，徽标=认证未通过，标题=认证未通过，按钮=重新提交 | 实测=authState=rejected，徽标=认证未通过，标题=认证未通过，按钮=重新提交 | 证据=docs/screenshots/state-rejected.png | 结果=PASS
+AC=AC2 | 状态项=被驳回帧含驳回原因 | 期望=含「驳回原因」与具体原因文案 | 实测=原因=驳回原因：职务信息与企业管理清单不一致，请核对后重新提交。 | 证据=docs/screenshots/state-rejected.png | 结果=PASS
+AC=AC2 | 状态项=重新提交回到步骤 1 且保留已填内容 | 期望=frame=auth-1，企业与企业名保留，下一步可用 | 实测=frame=auth-1，企业=c1，姓名=李四（虚构），下一步可用=true | 证据=docs/screenshots/state-rejected.png | 结果=PASS
+AC=AC2 | 状态项=步骤 2 上一步再返回不丢输入 | 期望=姓名=王五（虚构），职务=运营主管 | 实测=王五（虚构）/运营主管 | 证据=docs/checks/ac2-states.log | 结果=PASS
+AC=AC3 | 状态项=tab-res @ none | 期望=遮罩存在=true | 实测=遮罩存在=true，标题=认证后可见 | 证据=docs/screenshots/guest-res.png | 结果=PASS
+AC=AC3 | 状态项=tab-feed @ none | 期望=遮罩存在=true | 实测=遮罩存在=true，标题=认证后可见 | 证据=docs/screenshots/guest-feed.png | 结果=PASS
+AC=AC3 | 状态项=tab-res @ reviewing | 期望=遮罩存在=true | 实测=遮罩存在=true，标题=认证后可见 | 证据=docs/checks/ac3-mask.log | 结果=PASS
+AC=AC3 | 状态项=tab-feed @ reviewing | 期望=遮罩存在=true | 实测=遮罩存在=true，标题=认证后可见 | 证据=docs/checks/ac3-mask.log | 结果=PASS
+AC=AC3 | 状态项=tab-res @ verified | 期望=遮罩存在=false | 实测=遮罩存在=false | 证据=docs/screenshots/verified-res.png | 结果=PASS
+AC=AC3 | 状态项=tab-feed @ verified | 期望=遮罩存在=false | 实测=遮罩存在=false | 证据=docs/screenshots/verified-feed.png | 结果=PASS
+AC=AC3 | 状态项=tab-res @ rejected | 期望=遮罩存在=true | 实测=遮罩存在=true，标题=认证后可见 | 证据=docs/checks/ac3-mask.log | 结果=PASS
+AC=AC3 | 状态项=tab-feed @ rejected | 期望=遮罩存在=true | 实测=遮罩存在=true，标题=认证后可见 | 证据=docs/checks/ac3-mask.log | 结果=PASS
+SHOT docs/screenshots/guest-res.png
+AC=AC3 | 状态项=遮罩内去认证按钮与内容不可点 | 期望=去认证按钮 1 个；列表 pointer-events=none | 实测=按钮=1 个，pointer-events=none | 证据=docs/screenshots/guest-res.png | 结果=PASS
+SHOT docs/screenshots/guest-feed.png
+SHOT docs/screenshots/verified-res.png
+AC=AC3 | 状态项=已认证后资源列表正常 | 期望=无遮罩且 3 条资源条目 | 实测=遮罩=0，条目=3 | 证据=docs/screenshots/verified-res.png | 结果=PASS
+SHOT docs/screenshots/verified-feed.png
+SHOT docs/screenshots/tristate-empty.png
+AC=AC4 | 状态项=列表空态 | 期望=标题=暂无资源，稍后再来看看；含刷新按钮 | 实测=标题=暂无资源，稍后再来看看，刷新按钮=1 | 证据=docs/screenshots/tristate-empty.png | 结果=PASS
+SHOT docs/screenshots/tristate-skeleton.png
+AC=AC4 | 状态项=骨架屏加载 | 期望=骨架行=4，骨架卡片块=2，不出现真实数据文本 | 实测=骨架行=4，卡片块=2，真实行标题=0 | 证据=docs/screenshots/tristate-skeleton.png | 结果=PASS
+SHOT docs/screenshots/tristate-error.png
+AC=AC4 | 状态项=网络异常整页 | 期望=标题=网络连接失败；含重试按钮；TabBar 仍在 | 实测=标题=网络连接失败，重试=1，TabBar 项=5 | 证据=docs/screenshots/tristate-error.png | 结果=PASS
+AC=AC4 | 状态项=异常页 TabBar 可切 | 期望=frame=tab-home | 实测=frame=tab-home | 证据=docs/screenshots/tristate-error.png | 结果=PASS
+AC=AC4 | 状态项=异常页重试 → 骨架屏 → 列表 | 期望=先 skeleton，约 1.5 秒后 tab-res 且 3 条资源 | 实测=中间帧=skeleton，最终帧=tab-res，条目=3 | 证据=docs/screenshots/tristate-error.png | 结果=PASS
+SHOT docs/screenshots/toast-weaknet.png
+AC=AC5 | 状态项=弱网 Toast 画板 | 期望=文案=网络较慢，正在加载…，画板内常驻 | 实测=文案=网络较慢，正在加载…，1 秒后仍在=1 | 证据=docs/screenshots/toast-weaknet.png | 结果=PASS
+AC=AC5 | 状态项=演示入口触发 Toast 并自动消失 | 期望=出现文案，约 2.4 秒后消失 | 实测=出现=网络较慢，正在加载…，3 秒后剩余=0 | 证据=docs/checks/ac5-overlay.log | 结果=PASS
+AC=AC5 | 状态项=登录过期弹窗可触发 | 期望=弹窗标题=登录已过期 | 实测=标题=登录已过期 | 证据=docs/checks/ac5-overlay.log | 结果=PASS
+SHOT docs/screenshots/dialog-expired.png
+AC=AC5 | 状态项=登录过期画板 | 期望=弹窗存在且含取消/重新登录 | 实测=标题=登录已过期，按钮=2 | 证据=docs/screenshots/dialog-expired.png | 结果=PASS
+AC=AC5 | 状态项=重新登录回到登录页并重置认证 | 期望=frame=login，authState=none | 实测=frame=login，authState=none | 证据=docs/checks/ac5-overlay.log | 结果=PASS
+AC=STRUCT | 状态项=画板数量 | 期望=19 帧 | 实测=19 帧：splash,login,auth-1,auth-2,auth-3,state-none,state-reviewing,state-verified,state-rejected,tab-home,tab-res,tab-act,tab-feed,tab-me,empty,skeleton,error,toast,expired | 证据=app.html | 结果=PASS
+AC=STRUCT | 状态项=每帧画板尺寸与横向溢出 | 期望=全部 375x812 且 scrollWidth=375 | 实测=异常帧=0 | 证据=docs/checks/frames.log | 结果=PASS
+AC=STRUCT | 状态项=非法 authState 被拒绝 | 期望=抛出 INVALID_AUTH_STATE 且不渲染 | 实测=捕获=INVALID_AUTH_STATE: pending (期望 none|reviewing|verified|reje | 证据=docs/checks/frames.log | 结果=PASS
+AC=STRUCT | 状态项=页面运行期无 JS 报错 | 期望=pageerror 事件 0 次 | 实测=主流程 pageerror=0，非法态用例=1 | 证据=docs/checks/frames.log | 结果=PASS
+SHOT docs/screenshots/tab-act.png
+SHOT docs/screenshots/tab-me.png
+LOG docs/checks/ac2-states.log lines=7
+LOG docs/checks/ac3-mask.log lines=10
+LOG docs/checks/ac4-tristate.log lines=5
+LOG docs/checks/ac5-overlay.log lines=5
+LOG docs/checks/frames.log lines=4
+SHOT docs/screenshots/index-overview.png
+
+SUMMARY 断言=42 通过=42 失败=0 截图=25 截图字节=2403880
+EXIT 0

@@ -1,0 +1,7 @@
+AC=AC2 | 状态项=state-none 画板 | 期望=authState=none，徽标=未认证，标题=你还未完成会员认证，按钮=立即认证 | 实测=authState=none，徽标=未认证，标题=你还未完成会员认证，按钮=立即认证 | 证据=docs/screenshots/state-none.png | 结果=PASS
+AC=AC2 | 状态项=state-reviewing 画板 | 期望=authState=reviewing，徽标=审核中，标题=认证审核中，按钮=刷新状态 | 实测=authState=reviewing，徽标=审核中，标题=认证审核中，按钮=刷新状态 | 证据=docs/screenshots/state-reviewing.png | 结果=PASS
+AC=AC2 | 状态项=state-verified 画板 | 期望=authState=verified，徽标=已认证会员，标题=已通过会员认证，按钮=查看权益 | 实测=authState=verified，徽标=已认证会员，标题=已通过会员认证，按钮=查看权益 | 证据=docs/screenshots/state-verified.png | 结果=PASS
+AC=AC2 | 状态项=state-rejected 画板 | 期望=authState=rejected，徽标=认证未通过，标题=认证未通过，按钮=重新提交 | 实测=authState=rejected，徽标=认证未通过，标题=认证未通过，按钮=重新提交 | 证据=docs/screenshots/state-rejected.png | 结果=PASS
+AC=AC2 | 状态项=被驳回帧含驳回原因 | 期望=含「驳回原因」与具体原因文案 | 实测=原因=驳回原因：职务信息与企业管理清单不一致，请核对后重新提交。 | 证据=docs/screenshots/state-rejected.png | 结果=PASS
+AC=AC2 | 状态项=重新提交回到步骤 1 且保留已填内容 | 期望=frame=auth-1，企业与企业名保留，下一步可用 | 实测=frame=auth-1，企业=c1，姓名=李四（虚构），下一步可用=true | 证据=docs/screenshots/state-rejected.png | 结果=PASS
+AC=AC2 | 状态项=步骤 2 上一步再返回不丢输入 | 期望=姓名=王五（虚构），职务=运营主管 | 实测=王五（虚构）/运营主管 | 证据=docs/checks/ac2-states.log | 结果=PASS

@@ -1,0 +1,5 @@
+AC=AC5 | 状态项=弱网 Toast 画板 | 期望=文案=网络较慢，正在加载…，画板内常驻 | 实测=文案=网络较慢，正在加载…，1 秒后仍在=1 | 证据=docs/screenshots/toast-weaknet.png | 结果=PASS
+AC=AC5 | 状态项=演示入口触发 Toast 并自动消失 | 期望=出现文案，约 2.4 秒后消失 | 实测=出现=网络较慢，正在加载…，3 秒后剩余=0 | 证据=docs/checks/ac5-overlay.log | 结果=PASS
+AC=AC5 | 状态项=登录过期弹窗可触发 | 期望=弹窗标题=登录已过期 | 实测=标题=登录已过期 | 证据=docs/checks/ac5-overlay.log | 结果=PASS
+AC=AC5 | 状态项=登录过期画板 | 期望=弹窗存在且含取消/重新登录 | 实测=标题=登录已过期，按钮=2 | 证据=docs/screenshots/dialog-expired.png | 结果=PASS
+AC=AC5 | 状态项=重新登录回到登录页并重置认证 | 期望=frame=login，authState=none | 实测=frame=login，authState=none | 证据=docs/checks/ac5-overlay.log | 结果=PASS

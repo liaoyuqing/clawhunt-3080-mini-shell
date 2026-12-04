@@ -1,0 +1,10 @@
+AC=AC3 | 状态项=tab-res @ none | 期望=遮罩存在=true | 实测=遮罩存在=true，标题=认证后可见 | 证据=docs/screenshots/guest-res.png | 结果=PASS
+AC=AC3 | 状态项=tab-feed @ none | 期望=遮罩存在=true | 实测=遮罩存在=true，标题=认证后可见 | 证据=docs/screenshots/guest-feed.png | 结果=PASS
+AC=AC3 | 状态项=tab-res @ reviewing | 期望=遮罩存在=true | 实测=遮罩存在=true，标题=认证后可见 | 证据=docs/checks/ac3-mask.log | 结果=PASS
+AC=AC3 | 状态项=tab-feed @ reviewing | 期望=遮罩存在=true | 实测=遮罩存在=true，标题=认证后可见 | 证据=docs/checks/ac3-mask.log | 结果=PASS
+AC=AC3 | 状态项=tab-res @ verified | 期望=遮罩存在=false | 实测=遮罩存在=false | 证据=docs/screenshots/verified-res.png | 结果=PASS
+AC=AC3 | 状态项=tab-feed @ verified | 期望=遮罩存在=false | 实测=遮罩存在=false | 证据=docs/screenshots/verified-feed.png | 结果=PASS
+AC=AC3 | 状态项=tab-res @ rejected | 期望=遮罩存在=true | 实测=遮罩存在=true，标题=认证后可见 | 证据=docs/checks/ac3-mask.log | 结果=PASS
+AC=AC3 | 状态项=tab-feed @ rejected | 期望=遮罩存在=true | 实测=遮罩存在=true，标题=认证后可见 | 证据=docs/checks/ac3-mask.log | 结果=PASS
+AC=AC3 | 状态项=遮罩内去认证按钮与内容不可点 | 期望=去认证按钮 1 个；列表 pointer-events=none | 实测=按钮=1 个，pointer-events=none | 证据=docs/screenshots/guest-res.png | 结果=PASS
+AC=AC3 | 状态项=已认证后资源列表正常 | 期望=无遮罩且 3 条资源条目 | 实测=遮罩=0，条目=3 | 证据=docs/screenshots/verified-res.png | 结果=PASS

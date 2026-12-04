@@ -1,0 +1,5 @@
+AC=AC4 | 状态项=列表空态 | 期望=标题=暂无资源，稍后再来看看；含刷新按钮 | 实测=标题=暂无资源，稍后再来看看，刷新按钮=1 | 证据=docs/screenshots/tristate-empty.png | 结果=PASS
+AC=AC4 | 状态项=骨架屏加载 | 期望=骨架行=4，骨架卡片块=2，不出现真实数据文本 | 实测=骨架行=4，卡片块=2，真实行标题=0 | 证据=docs/screenshots/tristate-skeleton.png | 结果=PASS
+AC=AC4 | 状态项=网络异常整页 | 期望=标题=网络连接失败；含重试按钮；TabBar 仍在 | 实测=标题=网络连接失败，重试=1，TabBar 项=5 | 证据=docs/screenshots/tristate-error.png | 结果=PASS
+AC=AC4 | 状态项=异常页 TabBar 可切 | 期望=frame=tab-home | 实测=frame=tab-home | 证据=docs/screenshots/tristate-error.png | 结果=PASS
+AC=AC4 | 状态项=异常页重试 → 骨架屏 → 列表 | 期望=先 skeleton，约 1.5 秒后 tab-res 且 3 条资源 | 实测=中间帧=skeleton，最终帧=tab-res，条目=3 | 证据=docs/screenshots/tristate-error.png | 结果=PASS

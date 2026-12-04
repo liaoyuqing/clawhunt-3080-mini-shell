@@ -1,0 +1,4 @@
+AC=STRUCT | 状态项=画板数量 | 期望=19 帧 | 实测=19 帧：splash,login,auth-1,auth-2,auth-3,state-none,state-reviewing,state-verified,state-rejected,tab-home,tab-res,tab-act,tab-feed,tab-me,empty,skeleton,error,toast,expired | 证据=app.html | 结果=PASS
+AC=STRUCT | 状态项=每帧画板尺寸与横向溢出 | 期望=全部 375x812 且 scrollWidth=375 | 实测=异常帧=0 | 证据=docs/checks/frames.log | 结果=PASS
+AC=STRUCT | 状态项=非法 authState 被拒绝 | 期望=抛出 INVALID_AUTH_STATE 且不渲染 | 实测=捕获=INVALID_AUTH_STATE: pending (期望 none|reviewing|verified|reje | 证据=docs/checks/frames.log | 结果=PASS
+AC=STRUCT | 状态项=页面运行期无 JS 报错 | 期望=pageerror 事件 0 次 | 实测=主流程 pageerror=0，非法态用例=1 | 证据=docs/checks/frames.log | 结果=PASS

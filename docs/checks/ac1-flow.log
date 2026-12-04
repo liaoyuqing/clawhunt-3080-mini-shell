@@ -1,0 +1,12 @@
+AC=AC1 | 状态项=步骤1 启动页 | 期望=frame=splash，画板 375x812 | 实测=frame=splash | 证据=docs/screenshots/flow-01-splash.png | 结果=PASS
+AC=AC1 | 状态项=步骤2 点击启动页进入登录 | 期望=frame=login | 实测=frame=login | 证据=docs/screenshots/flow-01-splash.png | 结果=PASS
+AC=AC1 | 状态项=未勾选隐私协议时按钮置灰 | 期望=disabled=true 且背景 rgb(204, 204, 204) | 实测=disabled=true，背景=rgb(204, 204, 204) | 证据=docs/screenshots/flow-02-login-unchecked.png | 结果=PASS
+AC=AC1 | 状态项=置灰按钮点击无效 | 期望=仍停留 login | 实测=frame=login | 证据=docs/screenshots/flow-02-login-unchecked.png | 结果=PASS
+AC=AC1 | 状态项=勾选协议后按钮可用 | 期望=disabled=false 且背景 rgb(7, 193, 96) | 实测=disabled=false，背景=rgb(7, 193, 96) | 证据=docs/screenshots/flow-02-login-unchecked.png | 结果=PASS
+AC=AC1 | 状态项=步骤3 手机号快捷登录进入首页 | 期望=frame=tab-home，authState=none | 实测=frame=tab-home，authState=none | 证据=docs/screenshots/flow-03-login-checked.png | 结果=PASS
+AC=AC1 | 状态项=步骤4 首页去认证进入步骤 1 | 期望=frame=auth-1，下一步 disabled | 实测=frame=auth-1，下一步disabled=true | 证据=docs/screenshots/flow-04-home.png | 结果=PASS
+AC=AC1 | 状态项=步骤5 选择企业后进入步骤 2 | 期望=选企业后下一步可用；frame=auth-2，未填完提交 disabled | 实测=下一步可用=true，frame=auth-2，提交disabled=true | 证据=docs/screenshots/flow-06-auth-step2.png | 结果=PASS
+AC=AC1 | 状态项=步骤6 提交认证进入等待确认 | 期望=frame=auth-3，authState=reviewing | 实测=frame=auth-3，authState=reviewing，提交可用=true | 证据=docs/screenshots/flow-06-auth-step2.png | 结果=PASS
+AC=AC1 | 状态项=步骤7 审核中返回首页 | 期望=步骤 3 无上一步；frame=tab-home，提示含「审核中」 | 实测=无上一步=true，frame=tab-home，提示=认证审核中，资源与动态暂不可见。 | 证据=docs/screenshots/flow-07-auth-step3.png | 结果=PASS
+AC=AC1 | 状态项=步骤8 我的页显示审核中 | 期望=frame=tab-me，卡片标题=认证审核中 | 实测=frame=tab-me，标题=认证审核中 | 证据=docs/screenshots/flow-09-me-reviewing.png | 结果=PASS
+NOTE | 主链路共 9 步真实点击，9 张连续截图 flow-01…flow-09 即 AC1 的附录屏。

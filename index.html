@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>会员空间平台 · 小程序外壳原型 · 页面索引</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #f5f6f8; color: #1f2329; font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; line-height: 1.6; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 40px 24px 64px; }
+  h1 { font-size: 26px; margin: 0 0 8px; letter-spacing: .5px; }
+  h2 { font-size: 18px; margin: 40px 0 12px; padding-bottom: 8px; border-bottom: 1px solid #e5e6eb; }
+  p { margin: 8px 0; color: #4e5969; font-size: 14px; }
+  .meta { display: flex; gap: 8px; flex-wrap: wrap; margin: 14px 0 20px; }
+  .pill { font-size: 12px; padding: 3px 10px; border-radius: 12px; background: #fff; border: 1px solid #e5e6eb; color: #646a73; }
+  .cta { display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 22px; background: #07c160; color: #fff; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 15px; }
+  .cta.sub { background: #fff; color: #1f2329; border: 1px solid #c9cdd4; font-weight: 500; }
+  .card { background: #fff; border: 1px solid #e5e6eb; border-radius: 12px; padding: 18px 20px; }
+  table { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid #e5e6eb; border-radius: 12px; overflow: hidden; font-size: 13px; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid #f0f1f3; vertical-align: top; }
+  th { background: #fafbfc; font-weight: 600; color: #4e5969; font-size: 12px; white-space: nowrap; }
+  tr:last-child td { border-bottom: 0; }
+  td.mono { font-family: ui-monospace, Consolas, monospace; font-size: 12px; color: #4e5969; white-space: nowrap; }
+  a { color: #1f2329; }
+  .diagram { background: #fff; border: 1px solid #e5e6eb; border-radius: 12px; padding: 12px; overflow: auto; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  ul { margin: 8px 0 0 0; padding-left: 20px; color: #4e5969; font-size: 13px; }
+  li { margin: 4px 0; }
+  .note { font-size: 12px; color: #8f959e; }
+  code { background: #f2f3f5; border-radius: 4px; padding: 1px 5px; font-size: 12px; }
+  .ac { font-size: 13px; }
+  .ac b { display: inline-block; min-width: 46px; }
+  footer { margin-top: 40px; font-size: 12px; color: #8f959e; border-top: 1px solid #e5e6eb; padding-top: 16px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>会员空间平台 · 小程序外壳原型</h1>
+  <p>微信小程序会员端的可点击外壳原型：375 × 812 画板、中保真灰度线框，19 帧画板串起启动、微信授权登录、会员认证三步、认证四态、五项 TabBar、访客遮罩与列表三态，外加弱网 Toast 与登录过期弹窗。</p>
+  <div class="meta">
+    <span class="pill">375 × 812</span>
+    <span class="pill">中保真灰度线框</span>
+    <span class="pill">19 帧画板</span>
+    <span class="pill">纯静态 HTML · 零依赖</span>
+    <span class="pill">全部虚构数据</span>
+  </div>
+  <p>
+    <a class="cta" href="app.html">启动可点击原型</a>
+    <a class="cta sub" href="docs/interaction.md">交互说明</a>
+    <a class="cta sub" href="docs/nav.md">跳转关系表</a>
+  </p>
+  <p class="note">原型在 375×812 的手机框内直接点击；画板可直达（如 <code>app.html#/frame/state-rejected</code>）；加 <code>?static=1</code> 关闭启动页 1.5 秒自动跳转，便于逐帧查看。</p>
+
+  <h2>页面清单（19 帧）</h2>
+  <table>
+    <thead><tr><th>#</th><th>画板 id</th><th>页面 / 画板</th><th>分组</th><th>进入方式</th><th>关键内容</th><th>直达</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">01</td><td class="mono">splash</td><td><b>启动页</b></td><td>入口</td><td>打开 app.html；或点「重置演示」</td><td>品牌方块、示例空间、v0.1.0；点击任意处或 1.5 秒后进入登录</td><td><a href="app.html?static=1#/frame/splash">打开</a></td></tr>
+      <tr><td class="mono">02</td><td class="mono">login</td><td><b>微信授权登录</b></td><td>入口</td><td>启动页点击 / 登录过期后重新登录</td><td>手机号快捷登录按钮（未勾选隐私协议时置灰 disabled）、隐私协议勾选、协议链接</td><td><a href="app.html?static=1#/frame/login">打开</a></td></tr>
+      <tr><td class="mono">03</td><td class="mono">auth-1</td><td><b>认证步骤 1 · 选择所属会员企业</b></td><td>认证三步</td><td>我的 → 立即认证 / 访客遮罩「去认证」/ 被驳回「重新提交」</td><td>步骤条 1/2/3、企业搜索框、三家虚构会员企业单选、上一步 / 下一步</td><td><a href="app.html?static=1#/frame/auth-1">打开</a></td></tr>
+      <tr><td class="mono">04</td><td class="mono">auth-2</td><td><b>认证步骤 2 · 填写姓名与职务</b></td><td>认证三步</td><td>步骤 1 选企业后点「下一步」</td><td>所属企业只读、姓名与职务输入、上一步 / 提交（未填完置灰）</td><td><a href="app.html?static=1#/frame/auth-2">打开</a></td></tr>
+      <tr><td class="mono">05</td><td class="mono">auth-3</td><td><b>认证步骤 3 · 等待企业管理员确认</b></td><td>认证三步</td><td>步骤 2 点「提交」</td><td>提交回执、企业/姓名/职务/提交时间、返回首页；无「上一步」</td><td><a href="app.html?static=1#/frame/auth-3">打开</a></td></tr>
+      <tr><td class="mono">06</td><td class="mono">state-none</td><td><b>认证状态 · 未认证</b></td><td>认证四态</td><td>我的（authState=none）</td><td>未认证徽标、立即认证按钮；TabBar 我的带红点</td><td><a href="app.html?static=1#/frame/state-none">打开</a></td></tr>
+      <tr><td class="mono">07</td><td class="mono">state-reviewing</td><td><b>认证状态 · 审核中</b></td><td>认证四态</td><td>提交认证后 / 我的</td><td>审核中徽标、提交时间、刷新状态；资源与动态仍为遮罩</td><td><a href="app.html?static=1#/frame/state-reviewing">打开</a></td></tr>
+      <tr><td class="mono">08</td><td class="mono">state-verified</td><td><b>认证状态 · 已认证</b></td><td>认证四态</td><td>我的（authState=verified）</td><td>已认证会员徽标、所属企业、姓名职务、查看权益；遮罩解除</td><td><a href="app.html?static=1#/frame/state-verified">打开</a></td></tr>
+      <tr><td class="mono">09</td><td class="mono">state-rejected</td><td><b>认证状态 · 被驳回</b></td><td>认证四态</td><td>我的（authState=rejected）</td><td>认证未通过徽标、驳回原因、提交时间、重新提交</td><td><a href="app.html?static=1#/frame/state-rejected">打开</a></td></tr>
+      <tr><td class="mono">10</td><td class="mono">tab-home</td><td><b>TabBar · 首页</b></td><td>TabBar 五项</td><td>登录后自动进入 / TabBar 首页</td><td>问候与身份、三张指标卡、认证提示条、快捷入口、近期活动</td><td><a href="app.html?static=1#/frame/tab-home">打开</a></td></tr>
+      <tr><td class="mono">11</td><td class="mono">tab-res</td><td><b>TabBar · 资源</b></td><td>TabBar 五项</td><td>TabBar 资源</td><td>筛选 chips、资源列表；未认证时「认证后可见」遮罩 + 去认证</td><td><a href="app.html?static=1#/frame/tab-res">打开</a></td></tr>
+      <tr><td class="mono">12</td><td class="mono">tab-act</td><td><b>TabBar · 活动</b></td><td>TabBar 五项</td><td>TabBar 活动</td><td>三场虚构活动、报名按钮（未认证时提示先认证）</td><td><a href="app.html?static=1#/frame/tab-act">打开</a></td></tr>
+      <tr><td class="mono">13</td><td class="mono">tab-feed</td><td><b>TabBar · 动态</b></td><td>TabBar 五项</td><td>TabBar 动态</td><td>会员动态列表；未认证时「认证后可见」遮罩 + 去认证</td><td><a href="app.html?static=1#/frame/tab-feed">打开</a></td></tr>
+      <tr><td class="mono">14</td><td class="mono">tab-me</td><td><b>TabBar · 我的</b></td><td>TabBar 五项</td><td>TabBar 我的</td><td>头像与企业、认证卡片、菜单、演示入口</td><td><a href="app.html?static=1#/frame/tab-me">打开</a></td></tr>
+      <tr><td class="mono">15</td><td class="mono">empty</td><td><b>通用三态 · 列表空态</b></td><td>通用三态</td><td>资源列表无数据（画板直达）</td><td>暂无资源，稍后再来看看 + 刷新</td><td><a href="app.html?static=1#/frame/empty">打开</a></td></tr>
+      <tr><td class="mono">16</td><td class="mono">skeleton</td><td><b>通用三态 · 骨架屏加载</b></td><td>通用三态</td><td>资源「刷新」/ 异常页「重试」/ 画板直达</td><td>4 条骨架行 + 2 个骨架卡片块，呼吸动画，无真实数据</td><td><a href="app.html?static=1#/frame/skeleton">打开</a></td></tr>
+      <tr><td class="mono">17</td><td class="mono">error</td><td><b>通用三态 · 网络异常整页</b></td><td>通用三态</td><td>资源「刷新」失败 / 画板直达</td><td>网络连接失败、重试（可用）、返回首页；TabBar 仍可切换</td><td><a href="app.html?static=1#/frame/error">打开</a></td></tr>
+      <tr><td class="mono">18</td><td class="mono">toast</td><td><b>弱网 Toast</b></td><td>浮层</td><td>我的 → 模拟弱网 / 资源「刷新」</td><td>底部「网络较慢，正在加载…」Toast，约 2.4 秒自动消失</td><td><a href="app.html?static=1#/frame/toast">打开</a></td></tr>
+      <tr><td class="mono">19</td><td class="mono">expired</td><td><b>登录过期弹窗</b></td><td>浮层</td><td>我的 → 模拟登录过期 / 演示入口</td><td>「登录已过期」弹窗、取消 / 重新登录（回登录页）</td><td><a href="app.html?static=1#/frame/expired">打开</a></td></tr>
+    </tbody>
+  </table>
+
+  <h2>跳转关系图</h2>
+  <div class="diagram">
+<svg viewBox="0 0 1120 600" width="100%" role="img" aria-label="页面跳转关系图">
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#8f959e"></path>
+    </marker>
+    <style>
+      .bx { fill: #ffffff; stroke: #c9cdd4; stroke-width: 1.2; }
+      .bx-acc { fill: #f7fdf9; stroke: #07c160; stroke-width: 1.4; }
+      .bx-dark { fill: #1f2329; stroke: #1f2329; }
+      .t { font-family: "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 13px; fill: #1f2329; }
+      .t-w { font-family: "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 13px; fill: #ffffff; font-weight: 600; }
+      .t-sm { font-family: "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 11px; fill: #646a73; }
+      .ln { stroke: #8f959e; stroke-width: 1.2; fill: none; marker-end: url(#ar); }
+      .ln-d { stroke: #8f959e; stroke-width: 1.2; fill: none; stroke-dasharray: 4 3; marker-end: url(#ar); }
+      .lb { font-family: "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 10.5px; fill: #646a73; }
+    </style>
+  </defs>
+
+  <!-- 第一段：入口 -->
+  <g>
+    <rect class="bx" x="24" y="60" width="150" height="66" rx="10"></rect>
+    <text class="t" x="99" y="88" text-anchor="middle" font-weight="600">启动页</text>
+    <text class="t-sm" x="99" y="106" text-anchor="middle">点击任意处 / 1.5s</text>
+
+    <rect class="bx" x="222" y="60" width="176" height="66" rx="10"></rect>
+    <text class="t" x="310" y="88" text-anchor="middle" font-weight="600">微信授权登录</text>
+    <text class="t-sm" x="310" y="106" text-anchor="middle">未勾选协议 → 按钮置灰</text>
+
+    <path class="ln" d="M174 93 H218"></path>
+    <path class="ln" d="M398 93 H436"></path>
+
+    <rect class="bx" x="440" y="46" width="196" height="94" rx="10"></rect>
+    <text class="t" x="538" y="72" text-anchor="middle" font-weight="600">首页（TabBar 五项）</text>
+    <text class="t-sm" x="538" y="92" text-anchor="middle">首页 · 资源 · 活动 · 动态 · 我的</text>
+    <text class="t-sm" x="538" y="110" text-anchor="middle">未认证时资源 / 动态为遮罩态</text>
+    <text class="t-sm" x="538" y="127" text-anchor="middle">登录后 authState=none</text>
+  </g>
+
+  <!-- 第二段：认证三步 -->
+  <g>
+    <rect class="bx" x="700" y="30" width="196" height="130" rx="10"></rect>
+    <text class="t" x="798" y="54" text-anchor="middle" font-weight="600">会员认证三步</text>
+    <text class="t-sm" x="716" y="78">① 选择所属会员企业</text>
+    <text class="t-sm" x="716" y="98">② 填写姓名与职务</text>
+    <text class="t-sm" x="716" y="118">③ 等待企业管理员确认</text>
+    <text class="t-sm" x="716" y="142">上一步逐级回退，输入不清空</text>
+    <path class="ln" d="M636 93 H696"></path>
+    <text class="lb" x="638" y="86">去认证</text>
+  </g>
+
+  <!-- 第三段：四态 -->
+  <g>
+    <rect class="bx-dark" x="946" y="24" width="150" height="34" rx="8"></rect>
+    <text class="t-w" x="1021" y="46" text-anchor="middle">认证四态画板</text>
+
+    <rect class="bx" x="946" y="66" width="150" height="46" rx="8"></rect>
+    <text class="t" x="1021" y="85" text-anchor="middle">未认证</text>
+    <text class="t-sm" x="1021" y="102" text-anchor="middle">立即认证</text>
+
+    <rect class="bx" x="946" y="120" width="150" height="46" rx="8"></rect>
+    <text class="t" x="1021" y="139" text-anchor="middle">审核中</text>
+    <text class="t-sm" x="1021" y="156" text-anchor="middle">刷新状态</text>
+
+    <rect class="bx" x="946" y="174" width="150" height="46" rx="8"></rect>
+    <text class="t" x="1021" y="193" text-anchor="middle">已认证</text>
+    <text class="t-sm" x="1021" y="210" text-anchor="middle">查看权益（遮罩解除）</text>
+
+    <rect class="bx" x="946" y="228" width="150" height="60" rx="8"></rect>
+    <text class="t" x="1021" y="247" text-anchor="middle">被驳回</text>
+    <text class="t-sm" x="1021" y="264" text-anchor="middle">驳回原因</text>
+    <text class="t-sm" x="1021" y="280" text-anchor="middle">重新提交 → 步骤 1</text>
+
+    <path class="ln" d="M896 95 H942"></path>
+    <text class="lb" x="900" y="88">提交</text>
+  </g>
+
+  <!-- 第四段：通用三态 -->
+  <g>
+    <rect class="bx" x="700" y="216" width="196" height="96" rx="10"></rect>
+    <text class="t" x="798" y="240" text-anchor="middle" font-weight="600">通用三态（列表）</text>
+    <text class="t-sm" x="716" y="262">空态：暂无资源 + 刷新</text>
+    <text class="t-sm" x="716" y="282">骨架屏：灰条 + 卡片块</text>
+    <text class="t-sm" x="716" y="302">网络异常整页：重试（可用）</text>
+    <path class="ln" d="M600 140 V264 H696"></path>
+    <text class="lb" x="604" y="196">资源 / 动态 列表加载</text>
+  </g>
+
+  <!-- 第五段：浮层 -->
+  <g>
+    <rect class="bx" x="700" y="360" width="196" height="86" rx="10"></rect>
+    <text class="t" x="798" y="384" text-anchor="middle" font-weight="600">浮层</text>
+    <text class="t-sm" x="716" y="406">弱网 Toast：网络较慢，正在加载…</text>
+    <text class="t-sm" x="716" y="426">登录过期弹窗：重新登录 → 登录页</text>
+    <path class="ln-d" d="M560 140 V403 H696"></path>
+    <text class="lb" x="566" y="330">我的 → 演示入口</text>
+  </g>
+
+  <!-- 返回逻辑说明 -->
+  <g>
+    <rect x="24" y="300" width="380" height="240" rx="10" fill="#f7f8fa" stroke="#e5e6eb"></rect>
+    <text class="t" x="44" y="328" font-weight="600">返回与状态规则</text>
+    <text class="t-sm" x="44" y="354">· 认证三步「上一步」逐级回退，返回不清空已填内容</text>
+    <text class="t-sm" x="44" y="376">· 步骤 3（等待确认）没有「上一步」，只能返回首页</text>
+    <text class="t-sm" x="44" y="398">· 被驳回「重新提交」回到步骤 1，保留企业选择与姓名</text>
+    <text class="t-sm" x="44" y="420">· 认证状态是单值 authState，遮罩 / 红点 / 卡片都随之派生</text>
+    <text class="t-sm" x="44" y="442">· 审核中与被驳回仍显示「认证后可见」，仅已认证解除</text>
+    <text class="t-sm" x="44" y="464">· TabBar 在列表三态与异常页仍可切换，不锁死</text>
+    <text class="t-sm" x="44" y="486">· 网络异常「重试」→ 骨架屏 → 列表（约 1.5 秒）</text>
+    <text class="t-sm" x="44" y="508">· 登录过期「重新登录」→ 登录页，authState 重置为 none</text>
+  </g>
+</svg>
+  </div>
+
+  <h2>验收点对照</h2>
+  <div class="cols">
+    <div class="card ac">
+      <b>AC1</b> 启动页可点击走完「授权 → 认证三步 → 审核中」<br>
+      <span class="note">启动页 → 登录（勾选协议使按钮可用）→ 首页 → 去认证 → 步骤 1 → 步骤 2 → 步骤 3（审核中）→ 我的显示审核中。九步连续截图见 docs/screenshots/flow-01…09。</span>
+    </div>
+    <div class="card ac">
+      <b>AC2</b> 四种认证状态各一帧<br>
+      <span class="note">state-none / state-reviewing / state-verified / state-rejected，同一 authState 单值派生；驳回帧含驳回原因与重新提交。</span>
+    </div>
+    <div class="card ac">
+      <b>AC3</b> 访客态资源与动态均显示「认证后可见」遮罩<br>
+      <span class="note">tab-res 与 tab-feed 两个 Tab 都有遮罩与去认证按钮；切到已认证后两处同时消失。</span>
+    </div>
+    <div class="card ac">
+      <b>AC4</b> 空态 / 骨架屏 / 网络异常整页各一帧，异常含重试<br>
+      <span class="note">empty、skeleton、error 三帧；error 页「重试」→ 骨架屏 → 资源列表，TabBar 仍可切换。</span>
+    </div>
+  </div>
+
+  <h2>交互要点</h2>
+  <ul>
+    <li><b>未勾选隐私协议时「手机号快捷登录」为 disabled</b>，填充 #cccccc，点击不跳转；勾选后变为主色可点，进入首页并写入 authState=none。</li>
+    <li><b>认证状态单值化</b>：authState ∈ none / reviewing / verified / rejected，TabBar 红点、资源与动态遮罩、我的页卡片全部由它派生；传入非法值会抛出 INVALID_AUTH_STATE 并阻断渲染。</li>
+    <li><b>返回逻辑</b>：步骤 1 上一步回「我的」；步骤 2 上一步回步骤 1 且保留输入；步骤 3 无上一步，只能返回首页；被驳回「重新提交」回步骤 1 并保留企业与姓名。</li>
+    <li><b>访客遮罩</b>：遮罩层覆盖列表，列表条目 pointer-events 关闭，遮罩内「去认证」进入认证步骤 1。</li>
+    <li><b>三态与浮层</b>：资源页右上「刷新」→ 弱网 Toast + 骨架屏 → 列表；异常页「重试」→ 骨架屏 → 列表；我的页演示入口可触发弱网 Toast 与登录过期弹窗。</li>
+  </ul>
+
+  <h2>交付物索引</h2>
+  <ul>
+    <li><code>app.html</code>：可点击原型播放器（19 帧、画板切换、演示入口）</li>
+    <li><code>docs/pages.md</code>：页面清单与每帧要素</li>
+    <li><code>docs/nav.md</code>：跳转关系图 + 每个按钮一行表</li>
+    <li><code>docs/interaction.md</code>：交互说明（按钮跳转目标、返回逻辑、状态机）</li>
+    <li><code>docs/screenshots/</code>：认证四态、通用三态、访客遮罩与九步流程的真实截图</li>
+    <li><code>docs/checks/</code>：逐条 AC 的机器可读断言日志（固定字段 AC / 状态项 / 期望值 / 实测值 / 证据文件）</li>
+    <li><code>reports/verify.txt</code>：无头浏览器实测输出与退出码</li>
+  </ul>
+
+  <footer>
+    本原型仅用于界面与流程评审：不发起真实微信授权、不读取真实手机号、不连接后端接口；企业与人员均为虚构数据。
+  </footer>
+</div>
+</body>
+</html>
